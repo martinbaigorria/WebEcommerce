@@ -1729,6 +1729,12 @@ function Footer() {
           </div>
         </div>
 
+        <div className="border-t border-[#141C35] mt-8 pt-6 text-center">
+          <p className="text-xs text-[#8892A4]" suppressHydrationWarning>
+            © {new Date().getFullYear()} SaturnoPixel. Todos los derechos reservados.
+          </p>
+        </div>
+
       </div>
     </footer>
   );
