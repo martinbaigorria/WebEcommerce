@@ -17,28 +17,39 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SaturnoPixel | Diseño Web, Tiendas Online y Sistemas a Medida — Argentina",
+  title: "Diseño Web, Tiendas Online y SEO en Argentina | SaturnoPixel",
   description:
-    "Agencia de diseño web y desarrollo de sistemas en Argentina. Webs profesionales, e-commerce con Mercado Pago y apps a medida que generan resultados reales. Consultá sin cargo.",
+    "Creamos páginas web, e-commerce y sistemas a medida en Argentina. Diseño, desarrollo y SEO para conseguir más consultas y ventas.",
   keywords:
-    "diseño web argentina, agencia web argentina, desarrollo web profesional, tienda online mercado pago, ecommerce argentina, sistemas a medida, SEO posicionamiento google, aplicaciones web, páginas web profesionales argentina",
-  authors: [{ name: "SaturnoPixel" }],
+    "diseño web argentina, agencia web argentina, diseño web profesional, tienda online argentina, ecommerce con mercado pago, seo argentina, posicionamiento en google, desarrollo web a medida, sistemas para negocios",
+  authors: [{ name: "SaturnoPixel", url: "https://saturnopixel.com" }],
+  creator: "SaturnoPixel",
+  publisher: "SaturnoPixel",
   metadataBase: new URL("https://saturnopixel.com"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "SaturnoPixel | Diseño Web, Tiendas Online y Sistemas — Argentina",
+    title: "Diseño Web, Tiendas Online y SEO en Argentina | SaturnoPixel",
     description:
-      "Webs, tiendas online y sistemas a medida que hacen crecer tu negocio. SEO incluido. Resultados reales.",
+      "Webs, tiendas online y sistemas a medida para conseguir más consultas y ventas.",
     type: "website",
     locale: "es_AR",
     siteName: "SaturnoPixel",
     url: "https://saturnopixel.com",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "SaturnoPixel | Diseño Web y SEO en Argentina",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaturnoPixel | Agencia Web Argentina",
+    title: "SaturnoPixel | Diseño Web y SEO",
     description:
-      "Webs, tiendas online y sistemas a medida. SEO incluido. Resultados reales.",
+      "Webs, tiendas online y sistemas a medida para hacer crecer tu negocio.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -62,10 +73,10 @@ export default function RootLayout({
         description: "Agencia de diseño web, desarrollo de tiendas online y sistemas a medida en Argentina.",
         url: "https://saturnopixel.com",
         email: "saturnopixel@gmail.com",
-        telephone: "+5491130716211",
+        telephone: "+54 9 11 6014-8890",
         areaServed: "AR",
         priceRange: "$$$",
-        sameAs: ["https://instagram.com/saturnopixel"],
+        sameAs: ["https://www.instagram.com/martindivv/"],
         serviceType: ["Diseño Web", "Tiendas Online", "Sistemas a Medida", "SEO", "Aplicaciones Web"],
       },
       {

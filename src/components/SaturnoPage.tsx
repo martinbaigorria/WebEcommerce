@@ -31,6 +31,7 @@ import {
   Zap,
   Clock,
   Users,
+  Camera,
 } from "lucide-react";
 
 /* ─────────────────────────── helpers ─────────────────────────── */
@@ -81,30 +82,9 @@ function AnimatedHeading({ text, className }: { text: string; className?: string
   );
 }
 
-/* Counter that counts up */
+/* Counter */
 function CountUp({ target, suffix = "" }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const duration = 1600;
-    const step = Math.ceil(target / (duration / 16));
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
+  return <span>{target}{suffix}</span>;
 }
 
 /* Scroll-progress bar */
@@ -253,10 +233,16 @@ const steps = [
   { num: "04", title: "Lanzamiento", desc: "Publicamos, configuramos el SEO técnico y te capacitamos para administrar tu sitio." },
 ];
 
+const featuredClients = [
+  { name: "SiProducciones", role: "Productora audiovisual", mark: "SI" },
+  { name: "El Telón", role: "Salón de eventos", mark: "ET" },
+  { name: "DS Distribuidora", role: "Distribuidora mayorista", mark: "DS" },
+];
+
 const testimonials = [
-  { name: "Valeria Torres",   role: "Dueña, Estudio de Pilates",      text: "En dos semanas tenía la web funcionando y ya me llegaban turnos desde Google. No lo podía creer.", stars: 5 },
-  { name: "Matías Fernández", role: "Fundador, MF Importaciones",     text: "Me armaron la tienda online con todos los medios de pago. Las ventas del primer mes pagaron el proyecto entero.", stars: 5 },
-  { name: "Carolina Ríos",    role: "Consultora de Recursos Humanos", text: "Clarísimos desde el principio. Sabías exactamente cuánto ibas a pagar y qué ibas a recibir.", stars: 5 },
+  { name: "SiProducciones", role: "Productora audiovisual", text: "Buscábamos una web más seria para mostrar servicios y recibir consultas. El resultado quedó claro, moderno y profesional.", stars: 5 },
+  { name: "El Telón", role: "Salón de eventos", text: "Necesitábamos presencia online para mostrar el salón y captar más reservas. La propuesta quedó visual, simple y efectiva.", stars: 5 },
+  { name: "DS Distribuidora", role: "Distribuidora mayorista", text: "Nos ayudó a ordenar mejor la presencia digital y transmitir más confianza desde el primer vistazo.", stars: 5 },
 ];
 
 const techStack = [
@@ -323,7 +309,7 @@ function Navbar() {
         </motion.ul>
 
         <motion.a
-          href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
+          href="https://wa.me/5491160148890?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-white"
@@ -366,7 +352,7 @@ function Navbar() {
               ))}
               <li>
                 <a
-                  href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
+                  href="https://wa.me/5491160148890?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-white w-fit"
@@ -461,22 +447,18 @@ function Hero() {
 
         {/* Main headline */}
         <div className="mb-6 overflow-hidden">
-          {["Tu negocio merece", "una web que vende"].map((line, li) => (
-            <motion.div key={li} className="overflow-hidden">
-              <motion.div
-                initial={{ y: 100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 + li * 0.12, ease: [0.22, 0.61, 0.36, 1] as never }}
-              >
-                <h1
-                  className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight"
-                  style={{ fontFamily: "var(--font-heading)", color: li === 1 ? "#3D7EFF" : "white" }}
-                >
-                  {line}
-                </h1>
-              </motion.div>
-            </motion.div>
-          ))}
+          <motion.div className="overflow-hidden">
+            <motion.h1
+              initial={{ y: 100 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] as never }}
+              className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              <span className="block text-white">Tu negocio merece</span>
+              <span className="block" style={{ color: "#3D7EFF" }}>una web que vende</span>
+            </motion.h1>
+          </motion.div>
         </div>
 
         <motion.p
@@ -496,7 +478,7 @@ function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <motion.a
-            href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Quiero%20saber%20más%20sobre%20sus%20servicios."
+            href="https://wa.me/5491160148890?text=Hola!%20Quiero%20saber%20más%20sobre%20sus%20servicios."
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white"
@@ -689,7 +671,7 @@ function WhyUs() {
               </motion.p>
 
               <motion.a
-                href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Quiero%20una%20consulta%20gratuita."
+                href="https://wa.me/5491160148890?text=Hola!%20Quiero%20una%20consulta%20gratuita."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-8 text-sm font-medium"
@@ -835,6 +817,26 @@ function Testimonials() {
             />
           </motion.div>
 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            {featuredClients.map((client, i) => (
+              <motion.div
+                key={client.name}
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="rounded-2xl border border-[#141C35] bg-[#0C1020] px-4 py-4 flex items-center gap-3"
+              >
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center text-sm font-bold text-white" style={{ background: "linear-gradient(135deg, #3D7EFF22, #7AB8FF22)", border: "1px solid #3D7EFF33" }}>
+                  {client.mark}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-semibold text-white truncate">{client.name}</div>
+                  <div className="text-xs text-[#8892A4]">{client.role}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
               <motion.div
@@ -920,7 +922,7 @@ function Contact() {
           className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
         >
           <motion.a
-            href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Quiero%20cotizar%20una%20web."
+            href="https://wa.me/5491160148890?text=Hola!%20Quiero%20cotizar%20una%20web."
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white"
@@ -1153,7 +1155,7 @@ function StickyPortfolio() {
 const plans = [
   {
     name: "Sitio Web",
-    price: 120,
+    price: 75,
     originalPrice: 250,
     currency: "USD",
     desc: "Ideal para profesionales, emprendedores y negocios que necesitan una presencia web sólida y rápida.",
@@ -1171,7 +1173,7 @@ const plans = [
   },
   {
     name: "Tienda Online",
-    price: 350,
+    price: 315,
     originalPrice: 550,
     currency: "USD",
     desc: "Para negocios que quieren vender por internet sin depender de terceros ni pagar comisiones extras.",
@@ -1312,7 +1314,7 @@ function PricingCard({ plan, index }: { plan: typeof plans[0]; index: number }) 
 
       {/* CTA */}
       <motion.a
-        href={`https://wa.me/5491130716211?text=Hola!%20Me%20interesa%20${encodeURIComponent(plan.name)}.`}
+        href={`https://wa.me/5491160148890?text=Hola!%20Me%20interesa%20${encodeURIComponent(plan.name)}.`}
         target="_blank" rel="noopener noreferrer"
         className="block text-center py-3.5 rounded-xl text-sm font-semibold"
         style={plan.highlighted
@@ -1494,9 +1496,9 @@ function AIAgents() {
               <div className="p-5 space-y-3 min-h-[280px]">
                 {[
                   { from: "user", text: "Hola! ¿Cuánto sale un sitio web?" },
-                  { from: "bot",  text: "¡Hola! Tenemos un plan de sitio web desde $120 USD con diseño original, SEO y entrega en 7 días. ¿Querés que te cuente más?" },
+                  { from: "bot",  text: "¡Hola! Tenemos un plan de sitio web desde $75 USD con diseño original, SEO y entrega rápida. ¿Querés que te cuente más?" },
                   { from: "user", text: "Sí, me interesa. ¿Tienen tiendas online?" },
-                  { from: "bot",  text: "Sí, desde $350 USD. Incluye catálogo, carrito y panel propio. ¿Te paso con el equipo para una consulta sin cargo?" },
+                  { from: "bot",  text: "Sí, desde $315 USD. Incluye catálogo, carrito y panel propio. ¿Te paso con el equipo para una consulta sin cargo?" },
                 ].map((msg, i) => (
                   <motion.div
                     key={i}
@@ -1547,7 +1549,7 @@ function AIAgents() {
             className="text-center mt-12"
           >
             <motion.a
-              href="https://wa.me/5491130716211?text=Hola!%20Me%20interesa%20el%20chatbot%20con%20IA."
+              href="https://wa.me/5491160148890?text=Hola!%20Me%20interesa%20el%20chatbot%20con%20IA."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white"
@@ -1651,6 +1653,67 @@ function FAQ() {
 
 /* ─────────────────────────── Floating WhatsApp ─────────────────────────── */
 
+function InstagramSection() {
+  return (
+    <section id="instagram" className="py-24 px-6 relative overflow-hidden">
+      <div className="max-w-5xl mx-auto">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="rounded-3xl border border-[#141C35] bg-[#0A0E1A] p-8 md:p-12"
+          style={{ boxShadow: "0 0 80px rgba(61,126,255,0.08)" }}
+        >
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <span className="text-sm font-medium tracking-widest uppercase" style={{ color: "#3D7EFF" }}>
+                Instagram
+              </span>
+              <h2 className="text-4xl md:text-5xl font-bold mt-3 text-white" style={{ fontFamily: "var(--font-heading)" }}>
+                Seguinos y mirá trabajos reales
+              </h2>
+              <p className="text-[#8892A4] mt-4 leading-relaxed">
+                En Instagram compartimos avances, proyectos publicados, ideas para negocios y novedades de SaturnoPixel.
+              </p>
+              <motion.a
+                href="https://www.instagram.com/martindivv/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white mt-6"
+                style={{ background: "linear-gradient(135deg, #833AB4, #E1306C, #F77737)" }}
+                whileHover={{ scale: 1.04, boxShadow: "0 0 40px rgba(225,48,108,0.35)" }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Camera size={18} />
+                Ver Instagram
+              </motion.a>
+            </div>
+
+            <div className="grid gap-3">
+              {[
+                "Casos reales y lanzamientos",
+                "Ideas para vender más online",
+                "Contacto directo por mensaje",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-3 rounded-2xl border border-[#141C35] bg-[#070A14] px-4 py-4 text-[#C0C8D8]"
+                >
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "#E1306C22" }}>
+                    <Camera size={16} style={{ color: "#E1306C" }} />
+                  </div>
+                  <span className="text-sm">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 function FloatingWhatsApp() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -1662,7 +1725,7 @@ function FloatingWhatsApp() {
     <AnimatePresence>
       {visible && (
         <motion.a
-          href="https://wa.me/5491130716211?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
+          href="https://wa.me/5491160148890?text=Hola!%20Vi%20tu%20página%20y%20quiero%20saber%20más."
           target="_blank" rel="noopener noreferrer"
           className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl"
           style={{ background: "#25D366" }}
@@ -1710,14 +1773,15 @@ function Footer() {
 
           <div className="flex items-center gap-3">
             {[
-              { href: "https://wa.me/549XXXXXXXXXX", label: "WhatsApp", icon: MessageCircle },
+              { href: "https://wa.me/5491160148890", label: "WhatsApp", icon: MessageCircle },
+              { href: "https://www.instagram.com/martindivv/", label: "Instagram", icon: Camera },
               { href: "mailto:saturnopixel@gmail.com", label: "Email", icon: Mail },
             ].map((s) => (
               <motion.a
                 key={s.label}
                 href={s.href}
-                target={s.label === "WhatsApp" ? "_blank" : undefined}
-                rel={s.label === "WhatsApp" ? "noopener noreferrer" : undefined}
+                target={s.label !== "Email" ? "_blank" : undefined}
+                rel={s.label !== "Email" ? "noopener noreferrer" : undefined}
                 aria-label={s.label}
                 className="w-9 h-9 rounded-full flex items-center justify-center border border-[#141C35] text-[#8892A4]"
                 whileHover={{ scale: 1.15, borderColor: "#3D7EFF", color: "#3D7EFF" }}
@@ -1758,6 +1822,7 @@ export default function SaturnoPage() {
         <AIAgents />
         <Process />
         <Testimonials />
+        <InstagramSection />
         <FAQ />
         <Contact />
         <Footer />
