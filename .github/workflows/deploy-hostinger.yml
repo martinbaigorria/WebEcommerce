@@ -36,5 +36,5 @@ jobs:
           protocol: ftps
           security: loose
           local-dir: out/
-          server-dir: ${{ secrets.REMOTE_DIR }}
+          server-dir: /
           dangerous-clean-slate: true
