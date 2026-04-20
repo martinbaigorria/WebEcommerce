@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+export const dynamic = "force-static";
+
 export const alt = "SaturnoPixel | Diseño Web y SEO en Argentina";
 export const size = {
   width: 1200,

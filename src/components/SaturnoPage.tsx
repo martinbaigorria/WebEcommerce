@@ -234,12 +234,26 @@ const steps = [
 ];
 
 const featuredClients = [
+  { name: "BellezaYai", role: "Estética", mark: "BY" },
+  { name: "LavaderoVega", role: "Lavadero", mark: "LV" },
   { name: "SiProducciones", role: "Productora audiovisual", mark: "SI" },
   { name: "El Telón", role: "Salón de eventos", mark: "ET" },
   { name: "DS Distribuidora", role: "Distribuidora mayorista", mark: "DS" },
 ];
 
 const testimonials = [
+  {
+    name: "BellezaYai",
+    role: "Estética",
+    text: "Con el sistema de turnos ordenamos toda la agenda. Reducimos ausencias, automatizamos recordatorios y ahora atendemos con mucha más claridad.",
+    stars: 5,
+  },
+  {
+    name: "LavaderoVega",
+    role: "Lavadero",
+    text: "La app de lavadero nos simplificó el día a día: entradas, estados de vehículos y entregas en un solo panel. Ganamos tiempo y evitamos errores.",
+    stars: 5,
+  },
   { name: "SiProducciones", role: "Productora audiovisual", text: "Buscábamos una web más seria para mostrar servicios y recibir consultas. El resultado quedó claro, moderno y profesional.", stars: 5 },
   { name: "El Telón", role: "Salón de eventos", text: "Necesitábamos presencia online para mostrar el salón y captar más reservas. La propuesta quedó visual, simple y efectiva.", stars: 5 },
   { name: "DS Distribuidora", role: "Distribuidora mayorista", text: "Nos ayudó a ordenar mejor la presencia digital y transmitir más confianza desde el primer vistazo.", stars: 5 },
@@ -953,6 +967,17 @@ function Contact() {
 const projects = [
   {
     num: "01",
+    title: "MiAutoClean",
+    subtitle: "Sistema de gestión para lavaderos",
+    desc: "Plataforma para lavaderos con control de ingresos, estado de cada vehículo, historial de servicios y seguimiento de entregas. Pensado para operar rápido en mostrador y tener todo en orden.",
+    url: "https://miautoclean.web.app/",
+    tags: ["React", "Firebase", "Operación diaria", "Lavaderos"],
+    accent: "#20C997",
+    stat1: { value: "2x", label: "más autos gestionados" },
+    stat2: { value: "-50%", label: "menos demoras operativas" },
+  },
+  {
+    num: "02",
     title: "Sistema de Turnos",
     subtitle: "Gestión de agenda en tiempo real",
     desc: "App completa para negocios que trabajan con turnos. Panel de admin, calendario interactivo, notificaciones automáticas y estadísticas de ocupación. Usado por salones, clínicas y estudios profesionales.",
@@ -963,7 +988,7 @@ const projects = [
     stat2: { value: "0", label: "llamados perdidos" },
   },
   {
-    num: "02",
+    num: "03",
     title: "Mi Stock",
     subtitle: "Control de inventario inteligente",
     desc: "Sistema de gestión de stock con alertas de mínimo, historial de movimientos, múltiples depósitos y reportes visuales. Diseñado para comercios que necesitan control real sin planillas de Excel.",
@@ -974,7 +999,7 @@ const projects = [
     stat2: { value: "-60%", label: "errores de stock" },
   },
   {
-    num: "03",
+    num: "04",
     title: "Mi Cocina",
     subtitle: "Sistema de pedidos para restaurantes",
     desc: "Gestión de pedidos por mesa con comandas digitales en cocina, control de carta, estado de preparación en tiempo real y cierre de caja integrado. Sin papel, sin confusión.",
@@ -1761,10 +1786,18 @@ function Footer() {
 
           <nav aria-label="Links del footer">
             <ul className="flex flex-wrap justify-center gap-6" role="list">
-              {["#servicios", "#portfolio", "#precios", "#agentes-ia", "#faq", "#contacto"].map((href) => (
-                <li key={href}>
-                  <a href={href} className="text-sm text-[#8892A4] hover:text-white transition-colors capitalize">
-                    {href.replace("#", "").replace("-", " ")}
+              {[
+                { href: "#servicios", label: "servicios" },
+                { href: "#portfolio", label: "portfolio" },
+                { href: "#precios", label: "precios" },
+                { href: "#faq", label: "faq" },
+                { href: "/diseno-web-argentina", label: "diseño web" },
+                { href: "/tiendas-online-argentina", label: "tiendas online" },
+                { href: "/seo-posicionamiento-argentina", label: "seo" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="text-sm text-[#8892A4] hover:text-white transition-colors capitalize">
+                    {item.label}
                   </a>
                 </li>
               ))}
