@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   description:
     "Servicio de diseño web profesional en Argentina. Creamos sitios rápidos, modernos y orientados a generar consultas y ventas para tu negocio.",
   alternates: {
-    canonical: "https://saturnopixel.com/diseno-web-argentina",
+    canonical: "https://saturnopixel.com/diseno-web-argentina.html",
   },
   openGraph: {
     title: "SaturnoPixel | Diseño Web en Argentina para PyMEs",
     description:
       "Diseño web a medida con estrategia de conversión y SEO desde el inicio.",
-    url: "https://saturnopixel.com/diseno-web-argentina",
+    url: "https://saturnopixel.com/diseno-web-argentina.html",
     type: "website",
   },
 };
@@ -28,7 +28,7 @@ export default function DisenoWebArgentinaPage() {
     },
     areaServed: "AR",
     serviceType: "Diseño Web",
-    url: "https://saturnopixel.com/diseno-web-argentina",
+    url: "https://saturnopixel.com/diseno-web-argentina.html",
     description:
       "Diseño de sitios web profesionales para empresas y PyMEs en Argentina.",
   };

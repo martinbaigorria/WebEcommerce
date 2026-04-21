@@ -1791,9 +1791,9 @@ function Footer() {
                 { href: "#portfolio", label: "portfolio" },
                 { href: "#precios", label: "precios" },
                 { href: "#faq", label: "faq" },
-                { href: "/diseno-web-argentina", label: "diseño web" },
-                { href: "/tiendas-online-argentina", label: "tiendas online" },
-                { href: "/seo-posicionamiento-argentina", label: "seo" },
+                { href: "/diseno-web-argentina.html", label: "diseño web" },
+                { href: "/tiendas-online-argentina.html", label: "tiendas online" },
+                { href: "/seo-posicionamiento-argentina.html", label: "seo" },
               ].map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="text-sm text-[#8892A4] hover:text-white transition-colors capitalize">

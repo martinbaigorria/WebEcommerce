@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   description:
     "Creamos tiendas online en Argentina con catálogo, carrito, pagos y panel de administración. E-commerce pensado para vender todos los días.",
   alternates: {
-    canonical: "https://saturnopixel.com/tiendas-online-argentina",
+    canonical: "https://saturnopixel.com/tiendas-online-argentina.html",
   },
   openGraph: {
     title: "SaturnoPixel | Tiendas Online en Argentina con Mercado Pago",
     description:
       "E-commerce a medida con foco en conversión, velocidad y escalabilidad.",
-    url: "https://saturnopixel.com/tiendas-online-argentina",
+    url: "https://saturnopixel.com/tiendas-online-argentina.html",
     type: "website",
   },
 };
@@ -28,7 +28,7 @@ export default function TiendasOnlineArgentinaPage() {
     },
     areaServed: "AR",
     serviceType: "Desarrollo de Tiendas Online",
-    url: "https://saturnopixel.com/tiendas-online-argentina",
+    url: "https://saturnopixel.com/tiendas-online-argentina.html",
     description:
       "Creación de e-commerce con catálogo, pagos online y gestión de pedidos.",
   };

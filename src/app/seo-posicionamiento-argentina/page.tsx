@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Servicio de posicionamiento SEO en Argentina. Mejoramos visibilidad en Google con estrategia técnica, contenidos y optimización on-page.",
   alternates: {
-    canonical: "https://saturnopixel.com/seo-posicionamiento-argentina",
+    canonical: "https://saturnopixel.com/seo-posicionamiento-argentina.html",
   },
   openGraph: {
     title: "SaturnoPixel | Posicionamiento SEO en Argentina para Negocios",
     description:
       "SEO técnico y de contenido para aumentar tráfico orgánico y consultas reales.",
-    url: "https://saturnopixel.com/seo-posicionamiento-argentina",
+    url: "https://saturnopixel.com/seo-posicionamiento-argentina.html",
     type: "website",
   },
 };
@@ -29,7 +29,7 @@ export default function SeoPosicionamientoArgentinaPage() {
     },
     areaServed: "AR",
     serviceType: "SEO",
-    url: "https://saturnopixel.com/seo-posicionamiento-argentina",
+    url: "https://saturnopixel.com/seo-posicionamiento-argentina.html",
     description:
       "Optimización SEO para mejorar rankings y captar clientes desde Google.",
   };

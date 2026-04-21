@@ -14,19 +14,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/diseno-web-argentina`,
+      url: `${baseUrl}/diseno-web-argentina.html`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/tiendas-online-argentina`,
+      url: `${baseUrl}/tiendas-online-argentina.html`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/seo-posicionamiento-argentina`,
+      url: `${baseUrl}/seo-posicionamiento-argentina.html`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
