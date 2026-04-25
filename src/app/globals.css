@@ -107,10 +107,30 @@
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
+  position: relative;
+}
+
+body {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  html.snap-enabled {
+    scroll-snap-type: y proximity;
+  }
+
+  html.snap-enabled .scene-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 }
 
 /* prefers-reduced-motion — keep opacity/color, remove movement */
 @media (prefers-reduced-motion: reduce) {
+  html.snap-enabled {
+    scroll-snap-type: none;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
