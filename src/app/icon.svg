@@ -1,7 +1,26 @@
 <svg width="64" height="64" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g transform="rotate(-20 20 20)">
-    <circle cx="20" cy="20" r="8" fill="#3D7EFF" fill-opacity="0.3" />
-    <circle cx="20" cy="20" r="5" fill="#3D7EFF" />
-    <ellipse cx="20" cy="20" rx="17" ry="5" stroke="#3D7EFF" stroke-width="2" fill="none" />
+  <defs>
+    <clipPath id="c">
+      <rect width="40" height="40" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="#EFE9DF"/>
+  <g clip-path="url(#c)">
+    <rect x="1" y="1" width="8" height="8" rx="1.5" fill="#C4A87A"/>
+    <rect x="11" y="1" width="8" height="8" rx="1.5" fill="#3D7EFF"/>
+    <rect x="21" y="1" width="8" height="8" rx="1.5" fill="#A8715A"/>
+    <rect x="31" y="1" width="8" height="8" rx="1.5" fill="#6B9E8C"/>
+    <rect x="1" y="11" width="8" height="8" rx="1.5" fill="#7B9BB8"/>
+    <rect x="11" y="11" width="8" height="8" rx="1.5" fill="#D4C49A"/>
+    <rect x="21" y="11" width="8" height="8" rx="1.5" fill="#B8887A"/>
+    <rect x="31" y="11" width="8" height="8" rx="1.5" fill="#8BA48A"/>
+    <rect x="1" y="21" width="8" height="8" rx="1.5" fill="#C4A060"/>
+    <rect x="11" y="21" width="8" height="8" rx="1.5" fill="#9AB2C8"/>
+    <rect x="21" y="21" width="8" height="8" rx="1.5" fill="#3D7EFF" fill-opacity="0.65"/>
+    <rect x="31" y="21" width="8" height="8" rx="1.5" fill="#D8C6A8"/>
+    <rect x="1" y="31" width="8" height="8" rx="1.5" fill="#B09870"/>
+    <rect x="11" y="31" width="8" height="8" rx="1.5" fill="#5A88A8"/>
+    <rect x="21" y="31" width="8" height="8" rx="1.5" fill="#78A890"/>
+    <rect x="31" y="31" width="8" height="8" rx="1.5" fill="#CCA868"/>
   </g>
 </svg>

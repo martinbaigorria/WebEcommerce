@@ -49,38 +49,38 @@
 }
 
 :root {
-  /* Saturn Blue Theme */
-  --background: #06080F;
-  --foreground: #EEF2FF;
-  --card: #0A0E1A;
-  --card-foreground: #EEF2FF;
-  --popover: #0A0E1A;
-  --popover-foreground: #EEF2FF;
+  /* Saturn Blue — Light warm canvas theme */
+  --background: #F8F5EF;
+  --foreground: #1C1814;
+  --card: #FFFFFF;
+  --card-foreground: #1C1814;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1814;
   --primary: #3D7EFF;
   --primary-foreground: #FFFFFF;
-  --secondary: #141C35;
-  --secondary-foreground: #EEF2FF;
-  --muted: #0E1525;
-  --muted-foreground: #7B8BA8;
+  --secondary: #EFE9DF;
+  --secondary-foreground: #1C1814;
+  --muted: #E5DDD1;
+  --muted-foreground: #7A7268;
   --accent: #3D7EFF;
   --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
-  --border: #141C35;
-  --input: #141C35;
+  --destructive: #DC2626;
+  --border: #D9D0C3;
+  --input: #D9D0C3;
   --ring: #3D7EFF;
   --radius: 0.75rem;
   --chart-1: #3D7EFF;
   --chart-2: #7AB8FF;
-  --chart-3: #7B8BA8;
-  --chart-4: #141C35;
-  --chart-5: #0A0E1A;
-  --sidebar: #0A0E1A;
-  --sidebar-foreground: #EEF2FF;
+  --chart-3: #7A7268;
+  --chart-4: #EFE9DF;
+  --chart-5: #FFFFFF;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1C1814;
   --sidebar-primary: #3D7EFF;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #141C35;
-  --sidebar-accent-foreground: #EEF2FF;
-  --sidebar-border: #141C35;
+  --sidebar-accent: #EFE9DF;
+  --sidebar-accent-foreground: #1C1814;
+  --sidebar-border: #D9D0C3;
   --sidebar-ring: #3D7EFF;
 }
 
@@ -151,13 +151,57 @@ body {
   100% { background-position:  200% center; }
 }
 .shimmer-text {
-  background: linear-gradient(90deg, #7AB8FF 0%, #fff 30%, #3D7EFF 50%, #fff 70%, #7AB8FF 100%);
+  background: linear-gradient(90deg, #1C4DB8 0%, #3D7EFF 30%, #7AB8FF 50%, #3D7EFF 70%, #1C4DB8 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: shimmer 4s linear infinite;
 }
+
+/* Mosaic tile reveal animation */
+@keyframes mosaicReveal {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Continuous shimmer pulse for select tiles */
+@keyframes mosaicGlow {
+  0%, 100% { opacity: 0.18; }
+  50%       { opacity: 0.40; }
+}
+
+/* Slow hue-shift on the container — tiles "change color" continuously */
+@keyframes mosaicLiving {
+  0%   { filter: hue-rotate(0deg)   saturate(1)    brightness(1); }
+  25%  { filter: hue-rotate(22deg)  saturate(1.15) brightness(1.06); }
+  50%  { filter: hue-rotate(40deg)  saturate(1.25) brightness(1.04); }
+  75%  { filter: hue-rotate(18deg)  saturate(1.1)  brightness(0.97); }
+  100% { filter: hue-rotate(0deg)   saturate(1)    brightness(1); }
+}
+
+.mosaic-living {
+  animation: mosaicLiving 14s ease-in-out infinite;
+}
+
+.mosaic-tile {
+  border-radius: 2px;
+  opacity: 0.18;
+  animation: mosaicReveal 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* Reducir opacidad en mobile para no saturar pantallas pequeñas */
+@media (max-width: 767px) {
+  .mosaic-tile {
+    opacity: 0.11;
+  }
+}
+
+/* Shimmer on select tiles after reveal — staggered timing via selector */
+.mosaic-tile:nth-child(5n+1)  { animation: mosaicReveal 0.45s cubic-bezier(0.23,1,0.32,1) both, mosaicGlow 3.2s 1.6s  ease-in-out infinite; }
+.mosaic-tile:nth-child(7n+3)  { animation: mosaicReveal 0.45s cubic-bezier(0.23,1,0.32,1) both, mosaicGlow 4.1s 2.1s  ease-in-out infinite; }
+.mosaic-tile:nth-child(11n+6) { animation: mosaicReveal 0.45s cubic-bezier(0.23,1,0.32,1) both, mosaicGlow 3.7s 1.3s  ease-in-out infinite; }
+.mosaic-tile:nth-child(13n+8) { animation: mosaicReveal 0.45s cubic-bezier(0.23,1,0.32,1) both, mosaicGlow 5.0s 0.9s  ease-in-out infinite; }
 
 /* Animated gradient border for Pro plan */
 @keyframes borderSpin {
@@ -172,8 +216,8 @@ body {
 .gradient-border-pro {
   border: 1px solid transparent;
   background:
-    linear-gradient(#0D1628, #0D1628) padding-box,
-    conic-gradient(from var(--border-angle), #3D7EFF, #7AB8FF, #fff, #7AB8FF, #3D7EFF) border-box;
+    linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from var(--border-angle), #3D7EFF, #7AB8FF, #D9D0C3, #7AB8FF, #3D7EFF) border-box;
   animation: borderSpin 4s linear infinite;
 }
 
@@ -195,10 +239,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #06080F;
+  background: #EFE9DF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #141C35;
+  background: #C4BAB0;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
